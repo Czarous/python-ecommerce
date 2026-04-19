@@ -1,0 +1,47 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}Product Detail{% endblock title %}
+
+{% block main-content %}
+<div class="container my-5">
+    <div class="row">
+        <!-- Product Image Section -->
+        <div class="col-sm-6 text-center align-self-center">
+            <img src="{{ product.product_image.url }}" alt="Product Image" class="img-fluid img-thumbnail">
+        </div>
+
+        <!-- Product Details Section -->
+        <div class="col-sm-5 offset-sm-1">
+            <h2>{{ product.title }}</h2>
+            <hr>
+            <p>{{ product.description }}</p>
+            <br>
+            <h4>
+                Rs. {{ product.discounted_price }}
+                {% if product.selling_price %}
+                    <small class="fw-light text-decoration-line-through">Rs. {{ product.selling_price }}</small>
+                {% endif %}
+            </h4>
+            <br>
+
+            <!-- Add to Cart Form -->
+            <form action="{% url 'add_to_cart' %}" method="post" class="d-inline">
+                {% csrf_token %}
+                <input type="hidden" name="prod_id" value="{{ product.id }}">
+                <button type="submit" class="btn btn-primary shadow px-5 py-2">Add to Cart</button>
+            </form>
+
+            <a href="{% url 'buy_now' %}" class="btn btn-danger shadow px-5 py-2 ms-4">Buy Now</a>
+
+            <!-- Offers Section -->
+            <h5 class="mt-5">Available Offers</h5>
+            <ul>
+                <li>Bank Offer: 5% Unlimited Cashback on Flipkart Axis Bank Credit</li>
+                <li>Special Price: Get extra ₹3000 off (price inclusive of discount)</li>
+                <li>No cost EMI: ₹1,667/month. Standard EMI also available</li>
+                <li>Partner Offer: ₹2000 Flipkart Gift Card on Every 1000th Transaction with a new Visa Debit/Credit Card</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock main-content %}

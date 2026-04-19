@@ -1,0 +1,51 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}Checkout{% endblock title %}
+
+{% block main-content %}
+<div class="max-w-7xl mx-auto px-6 font-sans text-white py-12">
+ <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mt-8">
+  
+  <!-- Order Summary -->
+  <div>
+    <h2 class="text-2xl font-light tracking-wide mb-6 border-b border-white/10 pb-4">YOUR ORDER</h2>
+      
+    <div class="bg-surface rounded-3xl p-6 mb-6 shadow-xl border border-white/5">
+        <h3 class="text-lg font-medium mb-1">Product 1</h3>
+        <p class="text-white/50 text-sm mb-4">Quantity: 2</p>
+        <p class="font-mono text-accent text-xl">Rs. 100.00</p>
+    </div>
+    
+    <div class="text-xs text-white/40 leading-relaxed bg-white/5 p-4 rounded-xl">
+      <strong class="text-white/60 block mb-1">Terms and Conditions</strong>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia, ullam saepe! Iure optio repellat dolor velit, minus rem. Facilis cumque neque numquam laboriosam.
+    </div>
+  </div>
+
+  <!-- Shipping Address -->
+  <div>
+    <h2 class="text-2xl font-light tracking-wide mb-6 border-b border-white/10 pb-4">SHIPPING ADDRESS</h2>
+    
+    <form action="">
+      <label class="block cursor-pointer group mb-8">
+        <div class="bg-surface p-6 rounded-3xl border-2 border-transparent group-hover:border-white/20 transition-all relative">
+          <input class="absolute top-6 right-6 w-5 h-5 accent-accent" type="radio" name="address" checked>
+          
+          <h5 class="text-lg font-medium mb-1">Sonam Kumari</h5>
+          <p class="text-white/60 text-sm">Hirapur Dhanbad Jharkhand</p>
+          <div class="mt-4 text-xs font-mono text-accent">Address: 1</div>
+        </div>
+      </label>
+
+      <div class="text-right">
+        <button type="submit" class="w-full sm:w-auto py-4 px-10 bg-accent text-white font-bold rounded-xl hover:bg-accent/80 active:scale-95 transition tracking-widest shadow-[0_0_20px_rgba(45,120,250,0.3)]">
+          CONTINUE TO PAYMENT
+        </button>
+      </div>
+    </form>
+  </div>
+
+ </div>
+</div>
+{% endblock main-content %}

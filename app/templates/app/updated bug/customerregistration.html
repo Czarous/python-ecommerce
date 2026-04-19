@@ -1,0 +1,57 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}Customer Registration{% endblock title %}
+
+{% block main-content %}
+<div class="min-h-[80vh] flex items-center justify-center px-4 font-sans text-white py-12">
+    <div class="bg-surface/80 backdrop-blur-md rounded-3xl p-10 shadow-2xl border border-white/10 w-full max-w-lg">
+        
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-light tracking-wide">CREATE ACCOUNT</h2>
+            <p class="text-sm text-white/50 mt-2">Join us to experience minimalist commerce.</p>
+        </div>
+
+        <form action="" method="post" novalidate class="space-y-5">
+            {% csrf_token %}
+
+            {% if messages %}
+                <div class="mb-6 space-y-2">
+                    {% for message in messages %}
+                        <div class="bg-accent/20 border border-accent/40 text-accent px-4 py-3 rounded-lg text-sm">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% for fm in form %}
+                <div class="flex flex-col">
+                    <label class="text-sm font-medium mb-1 text-white/80">{{ fm.label }}</label>
+                    {{ fm }}
+                    {% if fm.errors %}
+                        <small class="text-red-400 mt-1">{{ fm.errors|striptags }}</small>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="w-full mt-8 py-4 bg-white text-black font-bold rounded-xl hover:bg-white/90 active:scale-95 transition tracking-widest shadow-lg shadow-white/10">
+                REGISTER
+            </button>
+
+            {% if form.non_field_errors %}
+                <div class="mt-4 p-3 bg-red-500/20 border border-red-500/50 rounded-lg text-red-400 text-sm">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </form>
+
+        <div class="mt-10 text-center text-sm text-white/60">
+            Existing User? 
+            <a href="{% url 'login' %}" class="text-accent hover:text-white transition font-medium">Login Now</a>
+        </div>
+    </div>
+</div>
+{% endblock main-content %}

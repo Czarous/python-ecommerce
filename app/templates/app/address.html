@@ -1,0 +1,95 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}Address{% endblock title %}
+{% block main-content %}
+<div class="container my-5">
+    <div class="row">
+        <h3>Welcome, <span class="text-capitalize">{{ request.user }}</span></h3>
+        <div class="col-sm-2 border-end">
+            <ul class="list-unstyled">
+                <li class="d-grid"><a href="{% url 'address' %}" class="btn btn-primary">Your Address</a></li>
+                <li class="d-grid"><a href="{% url 'profile' %}" class="btn {% if active == 'profile' %}active{% endif %}">Add New Profile</a></li>                
+            </ul>
+        </div>
+        <div class="col-sm-9 offset-sm-1">
+            <div class="row">
+                {% for ad in add %}
+                <div class="form-group col-sm-6 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>Address {{ forloop.counter }}</h3>
+                            <p>Name: {{ ad.name|escape }}</p>
+                            <p>Locality: {{ ad.locality|escape }}</p>
+                            <p>City: {{ ad.city|escape }}</p>
+                            <p>State: {{ ad.state|escape }}</p>
+                            <p>Pin Code: {{ ad.zipcode|escape }}</p>
+                            <div class="d-flex justify-content-between mt-3">
+                            <button class="btn btn-secondary"
+                                    onclick="toggleUpdateForm('{{ ad.id }}')">
+                                Update
+                            </button>
+                                <form action="{% url 'delete_address' ad.id %}" method="post" class="d-inline-block">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                </form>
+                            </div>
+                            <form id="update-form-{{ ad.id }}" class="update-form" action="{% url 'address' %}" method="post" novalidate style="display:none;">
+                                {% csrf_token %}
+                                <input type="hidden" name="customer_id" value="{{ ad.id }}">
+                                <div class="form-group col-sm-6 mb-3">
+                                    <label for="name_{{ ad.id }}">Name</label>
+                                    <input type="text" id="name_{{ ad.id }}" name="name" value="{{ ad.name }}" class="form-control">
+                                </div>
+                                <div class="form-group col-sm-6 mb-3">
+                                    <label for="locality_{{ ad.id }}">Locality</label>
+                                    <input type="text" id="locality_{{ ad.id }}" name="locality" value="{{ ad.locality }}" class="form-control">
+                                </div>
+                                <div class="form-group col-sm-6 mb-3">
+                                    <label for="city_{{ ad.id }}">City</label>
+                                    <input type="text" id="city_{{ ad.id }}" name="city" value="{{ ad.city }}" class="form-control">
+                                </div>
+                                <div class="form-group col-sm-6 mb-3">
+                                    <label for="state_{{ ad.id }}">State</label>
+                                    <input type="text" id="state_{{ ad.id }}" name="state" value="{{ ad.state }}" class="form-control">
+                                </div>
+                                <div class="form-group col-sm-6 mb-3">
+                                    <label for="zipcode_{{ ad.id }}">Zipcode</label>
+                                    <input type="text" id="zipcode_{{ ad.id }}" name="zipcode" value="{{ ad.zipcode }}" class="form-control">
+                                </div>
+                                <div class="mt-3">
+                                    <input type="submit" class="btn btn-primary" value="Update">
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if messages %}
+{% for message in messages %}
+<p {% if message.tags %} class="alert alert-{{ message.tags }} my-5" {% endif %}>{{ message }}</p>
+{% endfor %}
+{% endif %}
+
+{% if form.non_field_errors %}
+{% for error in form.non_field_errors %}
+<p class="alert alert-danger my-3">{{ error }}</p>
+{% endfor %}
+{% endif %}
+
+<script>
+    function toggleUpdateForm(customerId) {
+        var form = document.getElementById('update-form-' + customerId);
+        if (form.style.display === 'none' || form.style.display === '') {
+            form.style.display = 'block';
+        } else {
+            form.style.display = 'none';
+        }
+    }
+</script>
+
+{% endblock main-content %}
